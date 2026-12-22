@@ -1,0 +1,6 @@
+{
+  "porta": 8787,
+  "intervaloMinutos": 60,
+  "mesesVisiveis": 3,
+  "notificacoes": true
+}

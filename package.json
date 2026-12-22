@@ -1,0 +1,12 @@
+{
+  "name": "painel-nt",
+  "version": "1.0.0",
+  "description": "Painel local que monitora NTs, informes técnicos e atos (NF-e, NFC-e, CT-e, MDF-e e IBS/CBS) e avisa no Windows quando surge algo novo.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test test/"
+  }
+}
