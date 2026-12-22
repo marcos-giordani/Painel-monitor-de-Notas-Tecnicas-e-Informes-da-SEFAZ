@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Painel de NTs e Informes</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#tabela">Ir para a tabela</a>
+
+  <header class="topo">
+    <div class="topo__titulo">
+      <h1>Painel de NTs e Informes</h1>
+      <p class="topo__sub" id="subtitulo">Carregando…</p>
+    </div>
+    <div class="topo__acoes">
+      <span class="estado" id="estado" role="status">
+        <span class="estado__ponto" aria-hidden="true"></span>
+        <span id="estadoTexto">Conectando…</span>
+      </span>
+      <button class="btn" id="btnAtualizar" type="button">Atualizar agora</button>
+      <button class="btn btn--sec" id="btnTema" type="button" aria-label="Alternar tema">Tema: automático</button>
+      <button class="btn btn--sec" id="btnTeste" type="button" title="Mostra um aviso de teste no canto do Windows">Testar aviso</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="mensagens" class="mensagens"></div>
+
+    <section class="kpis" id="kpis" aria-label="Resumo"></section>
+
+    <section class="barra" aria-label="Filtros">
+      <div class="chips" id="chips" role="group" aria-label="Documento"></div>
+      <label class="campo">
+        <span class="sr">Tipo de publicação</span>
+        <select id="selTipo"></select>
+      </label>
+      <label class="campo campo--busca">
+        <span class="sr">Buscar</span>
+        <input id="busca" type="search" placeholder="Buscar (atalho: /)" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="btn btn--link" id="btnLimpar" type="button" hidden>Limpar filtros</button>
+    </section>
+
+    <div class="tabela-wrap" id="tabela">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-ordem="ref" aria-sort="descending"><button type="button" class="ordenar">Publicação</button></th>
+            <th scope="col" data-ordem="doc"><button type="button" class="ordenar">Documento</button></th>
+            <th scope="col" data-ordem="tipo"><button type="button" class="ordenar">Tipo</button></th>
+            <th scope="col" data-ordem="titulo"><button type="button" class="ordenar">NT / título</button></th>
+            <th scope="col">Versão</th>
+            <th scope="col">Resumo</th>
+            <th scope="col">Tarefa (desktop)</th>
+            <th scope="col">Tarefa (web)</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
